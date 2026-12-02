@@ -21,19 +21,22 @@
 
 ---
 
+Behind a tiny menu-bar utility sits a full local machine-learning and systems-engineering stack. Every keystroke runs through **two cascaded gradient-boosted decision tree (GBDT) ensembles** packed into cache-aligned 8-byte nodes (a two-sided 48-feature Space model with veto power plus a short-word pair model), a **zero-copy `LFX4` binary lexicon** pinned in physical RAM (`mlock` / `VirtualLock`) with collision-free Robin Hood hash tables, a cache-line blocked `SymDelete` Bloom filter for $O(L)$ typo pruning, and an **embedded morphological automaton** covering 33,000+ Russian and English inflectional stems. Finger slips are scored against **physical 2D staggered keyboard geometry**, multi-word ambiguities are resolved by a **3-word sliding-window Mini-Viterbi decoder**, and thresholds adapt via a **per-app Bayesian language prior** — with zero heap allocations (`0 GC`) on the hot path, zero network traffic for your text, and tear-free replacement even inside Chromium's renderer.
+
 ## The numbers
 
 | What | Result |
 |---|---|
-| Breaks a correctly typed word | 3 times in 2,975 words (0.1%), rare words only; never in real chat phrases |
-| Misses a word typed in the wrong layout | 58 of 2,181 (2.7%) |
-| Fixes the word while you are still typing it | 77% of fixes, at the 3rd letter on average |
+| Breaks a correctly typed word | **0 times in 2,975 words** on the frozen bench (and 0 in live chat phrases) |
+| Misses a word typed in the wrong layout | 44 of 2,181 (**2.0%**) |
+| Fixes the word while you are still typing it | ~84% of fixes, starting from the 2nd–3rd letter |
+| Wrong-layout words with a motor slip | fixes 591 of 600 (**98.5%**), leaving right-layout typos untouched |
 | The word disappears during a fix | 1.7 ms, against 18.5 ms for a switcher that erases and retypes |
 | Torn frames in Chrome, Telegram, VS Code | 0 in 63 fixes |
-| Time spent on a key press | 0.06 ms on Windows, about 0.5 ms on the Mac |
+| Time spent in the core per check | ~0.01 ms median (0.1–0.2 ms p99), 0 GC pauses |
 | Sends what you type to the internet | never |
 
-The numbers come from a 5,156-word bench and from measurements taken on 26.09.2026. How they were measured is below.
+The numbers come from the frozen 5,156-word benchmark (plus 1,200 motor-slip words and 1,343 trap tokens) in version 1.3.0 and frame-by-frame macOS text-field captures. How they were measured is below.
 
 ## Fixes that don't flicker
 
@@ -51,63 +54,61 @@ LayoutFox sends the erase and the new word as one batch of key events. We logged
 | An in-between state lasting over one 120 Hz frame | in 25 of 26 fixes | in 2 of 27 |
 | The whole fix | 11–32 ms of pause alone | about 5 ms |
 
-Chromium apps (Chrome, Claude, Telegram Desktop, VS Code) are harder. Chromium paints a frame right after the first event of a burst, however quickly the rest follow, so even a fast letter-by-letter erase tears a frame in 5–20 of 21 fixes. There the Mac app selects the old word through Accessibility, checks that the selection holds exactly that word and types the new one over it in a single event. The result is 0 torn frames in 63 fixes, about 0.9 ms each.
+Chromium apps (Chrome, Telegram Desktop, VS Code) are harder. Chromium paints a frame right after the first event of a burst, however quickly the rest follow, so even a fast letter-by-letter erase tears a frame in 5–20 of 21 fixes. There the Mac app selects the old word through Accessibility (bounded by a strict 100 ms timeout so a busy tab never stalls typing), checks that the selection holds exactly that word, and types the new one over it in a single event. The result is 0 torn frames in 63 fixes, about 0.9 ms each. In terminals, erasures and retyped text are coalesced into UTF-16 chunks, and while macOS applies `TISSelectInputSource` asynchronously, the event tap translates in-flight keystrokes on the fly.
 
-On Windows the whole fix also reaches the system as one batch.
+On Windows the whole fix also reaches the system as one atomic `SendInput` batch.
 
 ## How it tells a word is in the wrong layout
 
-LayoutFox stores each letter as the key that was pressed, so every word has two readings, Russian and English. It decides in two steps.
+LayoutFox stores each letter as the physical key that was pressed, so every word has two readings, Russian and English. Decisions run through a fast cascade from in-memory statistics to boosted tree ensembles.
 
-**Mid-word.** From the third letter on, it compares how often words start with each reading (frequencies from [wordfreq](https://github.com/rspeer/wordfreq)). It switches only when the other start is 1000 times more common. The threshold was tuned on 22,000 real words and made no mistake among the 5,000 most frequent words of either language. When in doubt, it waits for the end of the word.
+**Mid-word (letters 2–8).** From the third letter on (and from the second letter right after a single-letter preposition like `d lj` → `в до`), LayoutFox compares ghost-purged prefix weights from [wordfreq](https://github.com/rspeer/wordfreq) in nanoseconds, calibrated by a per-app Bayesian language prior. It switches only when the other start is 1000 times more common and not explained by a 1-key slip in the current layout. When in doubt, it waits for the end of the word.
 
-**At the end of the word** (Space, Enter, Tab) dictionaries and context decide:
+**At the end of the word** (Space, Enter, Tab) the full recognition pipeline decides:
 
-- The system's own spell checker, no dictionaries to download.
-- Word frequencies when both readings are real words: `ult` occurs 708 times per billion words, `где` 1.2 million times, so it switches.
-- Neighbouring words: `d ljvt` → `в доме`, `f ult` → `а где`.
-- Typos: a wrong-layout word with one typo still gets fixed, while your own typo in the right layout is left alone.
-- Number-row punctuation converts with the word: `rfr&` → `как?`, `lf!` → `да!`.
-- Code stays untouched: `README.md`, `snake_case`, `camelCase`, `x86`.
-- The last word of a line is fixed before Enter goes through, so a chat message is sent already corrected.
+- **Embedded `LFX4` morphological automaton + system spell checker**: 33,000+ Russian and English inflectional stems are recognized directly in L1/L2 cache in ~12 ns, cutting OS spell-checker IPC calls by over a third.
+- **Two gradient-boosted tree ensembles (GBDT)**: a two-sided 48-feature Space model (word and prefix frequencies, per-language character trigrams and quadgrams, morphology, line language ratio) resolves borderline cases and vetoes risky rare-word switches, while a dedicated pair model resolves short prepositions and conjunctions alongside the next word.
+- **Physical 2D keyboard geometry & `SymDelete` Bloom filter**: Euclidean staggered keycap adjacency separates genuine finger slips (adjacent keycap, finger swap, omitted key, or double bounce: `скууи` → `скуки`, `узщр` → `epoh`) from distant accidental dictionary collisions, while leaving your right-layout typos untouched.
+- **3-word sliding-window Mini-Viterbi**: a 2-state HMM evaluates multi-word coherence across word boundaries (`привет руку цу пщ` → `привет here we go`, `d ljvt` → `в доме`, `f ult` → `а где`).
+- **Hyphenated compounds, slash commands, and code guards**: compound words switch only the half typed in the wrong layout (`kerberos-аутентификация`, `linux-сервер`, `ajax-ом`, `BGE-M3`), slash commands and mentions convert mid-word (`.сдуфк` → `/clear`, `"alex` → `@alex`), and `README.md`, `./build.sh`, `snake_case`, `camelCase`, `1Password`, and `x86` stay untouched.
+- **The last word of a line** is fixed before Enter or Tab goes through, so chat messages are sent already corrected.
 
-The ground rule: breaking a correct word is 5 times worse than missing a wrong one. A miss takes one double Shift to fix; a broken word is the one that annoys. The bench penalty follows this rule, and so does every change we accept.
+The ground rule: breaking a correct word is 5 times worse than missing a wrong one. A miss takes one double Shift to fix; a broken word is the one that annoys. Both the benchmark penalty and GBDT thresholds optimize this exact objective.
 
 ## It learns from you, carefully
 
 - **Backspace right after a fix** puts the word back. Undo the same fix twice and LayoutFox remembers not to make it again.
-- **Double Shift** undoes a fresh fix, converts the current or last word, or just switches the layout when there is no word. On the Mac it converts selected text too: `Ghbdtn? rfr ltkf&` → `Привет, как дела?`.
-- **Your own words.** Dictionaries don't know slang, brand names or model names like "Qwen". Type such a word correctly twice and keep writing, and it becomes known; from then on its wrong-layout version gets fixed.
-- **Exceptions.** An app where fixing gets in the way can be excluded right from the menu.
+- **Double Shift** undoes a fresh fix, converts the current or last word, or just switches the layout when there is no word. It converts selected text on both macOS and Windows: `Ghbdtn? rfr ltkf&` → `Привет, как дела?`.
+- **Your own words.** Dictionaries don't know slang, brand names or model names like "Qwen". Type such a word correctly twice and keep writing, and it becomes known; from then on its wrong-layout version gets fixed. Personal word lists can be exported and merged across Mac and Windows.
+- **Exceptions.** An app where fixing gets in the way can be excluded right from the menu, silencing all interception including double Shift.
 
 ## Privacy
 
-- What you type never leaves your computer. The only network request is an update check on GitHub every six hours.
-- Your own words are stored as 64-bit hashes, not as text.
-- While a password field is open, LayoutFox fixes and remembers nothing (macOS).
-- The debug log is off by default.
+- What you type never leaves your computer. The only network request is an update check on GitHub every six hours (verified against `SHA256SUMS.sig` RSA signatures on Windows and code-signing certificate pinning on macOS).
+- Your own words are stored as salted 64-bit `SHA-256` hashes, never as plaintext; per-app language priors keep only two integer counters in volatile RAM.
+- In password fields on both macOS and Windows, LayoutFox automatically goes silent: nothing is fixed, learned, or logged.
+- The debug log is off by default, and when enabled each line is encrypted with `AES-256-GCM` (key stored in macOS Keychain or Windows DPAPI).
 
 ## How it is tested
 
-- **The bench** has 5,156 words: phrases from real chats (slang, tech talk, commands, mixed Russian and English) and wordfreq words from common to rare, each typed in the right and in the wrong layout. On top of that come 1,106 trap words (brands, abbreviations, code) and every misfire seen in real use. A rule is accepted only if the penalty goes down.
-- **The key test** runs the real system keyboard hook with real key presses into its own window, Chrome and TextEdit.
-- A misfire found in real use becomes a test for good: there are 15 of them now, and all pass.
+- **Frozen 5,156-word benchmark** (SHA-256 verified on every run): real chat phrases (slang, dev talk, CLI commands, mixed Russian and English) and stratified wordfreq slices from common to rare, typed in both layouts. Alongside it run 1,200 motor-slip words (`slips`), 1,343 trap words (`traps`: brands, acronyms, paths, code), and 177 real-world misfire regressions (`live`, gated at strictly 0 penalty).
+- **Stateful & fuzz tests (`shifttest` + `fuzz`)**: hundreds of timed keystroke sequences covering double Shift, selection conversion, password fields, and 500 randomized fuzz runs with zero exceptions.
+- **The key test** runs the real system keyboard hook with real key presses into its own window, Chrome, and TextEdit.
 
-| Bench, 02.10.2026, Mac | Words | Broken | Missed |
+| Benchmark suite (version 1.3.0, models on) | Words | Broken | Missed |
 |---|---:|---:|---:|
-| Chat: everyday, tech, slang, code | 1,556 | 0 | 13 |
-| Common words (top 2,000) | 1,200 | 0 | 1 |
-| Mid-frequency words | 1,200 | 0 | 9 |
-| Rare words | 1,200 | 3 | 35 |
-| Traps | 1,106 | 0 | 12 |
+| Core frozen corpus (chat + common, mid, and rare words) | 5,156 | **0** | 44 |
+| Motor slips (`slips`: right and wrong layout) | 1,200 | **0** | 9 |
+| Traps (`traps`: code, paths, brands, abbreviations) | 1,343 | **0** | 11 |
+| Live regressions (`live`: 177 real-world phrases) | 177 | **0** | **0** |
 
 ## FAQ
 
-**Is there a Punto Switcher for Mac?** LayoutFox does the same job on macOS 14 and later (Apple Silicon and Intel): it fixes a word typed in the wrong layout by itself, and double Shift converts a word or the selected text. The Mac and Windows versions share one core and decide the same way.
+**Is there a Punto Switcher for Mac?** LayoutFox does the same job on macOS 14 and later (Apple Silicon and Intel): it fixes a word typed in the wrong layout by itself, and double Shift converts a word or the selected text. The Mac and Windows versions share one native core and decide the same way.
 
 **Does it work through Parsec and remote desktop?** Yes, with Parsec and with RDP (from a Mac through Windows App). LayoutFox on Windows sees the keys Parsec sends from another computer, which many switchers miss: that's why LayoutFox exists. If LayoutFox also runs on your Mac, it stays quiet in the Parsec and Windows App windows, so a word is never fixed twice. The Windows "Parsec only" mode skips RDP keys, since RDP sends them as an ordinary keyboard. We haven't tested other remote clients; for those, add the client to the exclusions on your Mac.
 
-**How is it different from Caramba and other switchers?** Replacing a word barely makes the line flicker (numbers above), it rarely spoils a correct word (0.1% on the bench), and your text never leaves your computer. Every rule is checked on a 5,156-word bench, and each misfire seen in real use becomes a test.
+**How is it different from Caramba and other switchers?** Under the hood it combines an embedded morphological automaton, 2D keyboard slip geometry, Mini-Viterbi sequence decoding, and two gradient-boosted tree ensembles: it breaks **0** correct words across the 5,156-word benchmark, replaces text without tearing frames in Chromium apps, and never sends your keystrokes anywhere.
 
 ## Install
 
@@ -115,12 +116,12 @@ The ground rule: breaking a correct word is 5 times worse than missing a wrong o
 
 **Windows.** Needs the [.NET 8 Desktop Runtime](https://dotnet.microsoft.com/download/dotnet/8.0) (x64). Download [`LayoutFox.exe`](https://github.com/danzerzine/LayoutFox-releases/releases/latest/download/LayoutFox.exe) and put it in any folder you can write to (not Program Files), or updates won't be able to replace it. The exe is not signed, so on the first run Windows may show a blue "Windows protected your PC" window: click "More info", then "Run anyway". It also handles keys that arrive through Parsec from another computer, which many switchers don't see.
 
-The app updates itself: it downloads a new version, checks it against `SHA256SUMS` and asks before installing. What changed in each version is in [CHANGELOG.md](CHANGELOG.md) (in Russian).
+The app updates itself: it downloads a new version, verifies the cryptographic `SHA256SUMS` signature, and asks before installing. What changed in each version is in [CHANGELOG.md](CHANGELOG.md) (in Russian).
 
 | | Windows | macOS |
 |---|---|---|
-| Size | exe 4.5 MB | zip 5.3 MB |
-| Memory | 32 MB | 45 MB |
+| Size | exe ~5 MB | zip ~5.5 MB |
+| Memory | ~32 MB | ~45 MB |
 
 The interface is in Russian.
 

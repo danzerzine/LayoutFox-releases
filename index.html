@@ -143,7 +143,7 @@ td[align="right"], th[align="right"] { text-align: right; font-variant-numeric: 
   .saxis { margin-left: 78px; }
 }
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "LayoutFox", "url": "https://danzerzine.github.io/LayoutFox-releases/", "description": "Автоматический переключатель раскладки RU/EN для macOS и Windows: набрали ghbdtn — на экране «привет», обычно ещё до конца слова. Альтернатива Punto Switcher и Caramba, работает через Parsec. Бесплатно.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "macOS 14+ (Apple Silicon, Intel), Windows 10, Windows 11", "softwareVersion": "1.4.2", "inLanguage": "ru", "image": "https://danzerzine.github.io/LayoutFox-releases/assets/icon.png", "downloadUrl": ["https://github.com/danzerzine/LayoutFox-releases/releases/latest/download/LayoutFox-mac.zip", "https://github.com/danzerzine/LayoutFox-releases/releases/latest/download/LayoutFox-mac-intel.zip", "https://github.com/danzerzine/LayoutFox-releases/releases/latest/download/LayoutFox.exe"], "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Есть ли Punto Switcher для Mac?", "acceptedAnswer": {"@type": "Answer", "text": "LayoutFox делает то же самое на macOS 14 и новее (Apple Silicon и Intel): сам исправляет слово, набранное не в той раскладке, а двойной Shift переводит слово или выделенный текст. Версии для Mac и Windows используют одно нативное ядро и одинаково решают, что исправлять."}}, {"@type": "Question", "name": "Работает ли через Parsec и удалённый рабочий стол?", "acceptedAnswer": {"@type": "Answer", "text": "Да, с Parsec и с RDP (с Mac через Windows App). LayoutFox на Windows видит нажатия, которые Parsec присылает с другого компьютера, а многие переключатели их пропускают: из-за этого LayoutFox и появился. Если на Mac тоже стоит LayoutFox, в окнах Parsec и Windows App он молчит сам, и слово не исправляется дважды. Режим «Работает только для Parsec» на Windows нажатия из RDP пропускает: RDP присылает их как обычная клавиатура. Другие клиенты удалённого доступа мы не проверяли; для них добавьте клиент в исключения на своём Mac."}}, {"@type": "Question", "name": "Чем отличается от Caramba и других переключателей?", "acceptedAnswer": {"@type": "Answer", "text": "Внутри не просто список слов, а связка морфологического автомата, 2D-модели опечаток, Мини-Витерби и двух ансамблей градиентного бустинга: правильные слова на эталонном бенче из 5 156 слов не портятся ни разу (0 ложных срабатываний), замена не рвёт кадры в браузерах и мессенджерах, а ваш текст никуда не отправляется."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "LayoutFox", "url": "https://danzerzine.github.io/LayoutFox-releases/", "description": "Автоматический переключатель раскладки RU/EN для macOS и Windows: набрали ghbdtn — на экране «привет», обычно ещё до конца слова. Альтернатива Punto Switcher и Caramba, работает через Parsec. Бесплатно.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "macOS 14+ (Apple Silicon, Intel), Windows 10, Windows 11", "softwareVersion": "1.5.0", "inLanguage": "ru", "image": "https://danzerzine.github.io/LayoutFox-releases/assets/icon.png", "downloadUrl": ["https://github.com/danzerzine/LayoutFox-releases/releases/latest/download/LayoutFox-mac.zip", "https://github.com/danzerzine/LayoutFox-releases/releases/latest/download/LayoutFox-mac-intel.zip", "https://github.com/danzerzine/LayoutFox-releases/releases/latest/download/LayoutFox.exe"], "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Есть ли Punto Switcher для Mac?", "acceptedAnswer": {"@type": "Answer", "text": "LayoutFox делает то же самое на macOS 14 и новее (Apple Silicon и Intel): сам исправляет слово, набранное не в той раскладке, а двойной Shift переводит слово или выделенный текст. Версии для Mac и Windows используют одно нативное ядро и одинаково решают, что исправлять."}}, {"@type": "Question", "name": "Работает ли через Parsec и удалённый рабочий стол?", "acceptedAnswer": {"@type": "Answer", "text": "Да, с Parsec и с RDP (с Mac через Windows App). LayoutFox на Windows видит нажатия, которые Parsec присылает с другого компьютера, а многие переключатели их пропускают: из-за этого LayoutFox и появился. Если на Mac тоже стоит LayoutFox, в окнах Parsec и Windows App он молчит сам, и слово не исправляется дважды. Режим «Работает только для Parsec» на Windows нажатия из RDP пропускает: RDP присылает их как обычная клавиатура. Другие клиенты удалённого доступа не проверялись; для них добавьте клиент в исключения на своём Mac."}}, {"@type": "Question", "name": "Чем отличается от Caramba и других переключателей?", "acceptedAnswer": {"@type": "Answer", "text": "Внутри работает не простой список слов, а связка бинарного словаря LFX5, морфологического автомата, нейросети CharNet, 2D-модели опечаток, декодера Витерби (K=4) со сглаживанием Lag-1 и двух ансамблей градиентного бустинга: на эталонном бенче из 5 156 слов правильные слова не портятся ни разу (0 ложных срабатываний), замена не рвёт кадры, а набираемый текст не уходит в сеть."}}]}</script>
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "cd215d1524f24e51a923d1c68568af30"}'></script>
 </head>
 <body>
@@ -160,7 +160,7 @@ td[align="right"], th[align="right"] { text-align: right; font-variant-numeric: 
     <a class="btn primary" data-os="mac" href="https://github.com/danzerzine/LayoutFox-releases/releases/latest/download/LayoutFox-mac.zip">Скачать для macOS<small>macOS 14 и новее, Apple Silicon</small></a>
     <a class="btn" data-os="win" href="https://github.com/danzerzine/LayoutFox-releases/releases/latest/download/LayoutFox.exe">Скачать для Windows<small>Windows 10 и 11, .NET 8</small></a>
   </div>
-  <p class="meta">Бесплатно · Версия 1.4.2 · <a href="https://github.com/danzerzine/LayoutFox-releases/releases/latest/download/LayoutFox-mac-intel.zip">Для Intel Mac</a> · <a href="changelog/" hreflang="ru">Что нового</a></p>
+  <p class="meta">Бесплатно · Версия 1.5.0 · <a href="https://github.com/danzerzine/LayoutFox-releases/releases/latest/download/LayoutFox-mac-intel.zip">Для Intel Mac</a> · <a href="changelog/" hreflang="ru">Что нового</a></p>
   <video class="launch" src="assets/launch.mp4" poster="assets/launch-poster.jpg" controls playsinline preload="metadata"
          width="1920" height="1080" aria-label="Ролик: LayoutFox исправляет ghbdtn на привет посреди слова"></video>
 </section>
@@ -173,7 +173,7 @@ td[align="right"], th[align="right"] { text-align: right; font-variant-numeric: 
 <div class="wrap">
 <nav class="toc" aria-label="Разделы"><a href="#коротко-в-цифрах">Коротко в цифрах</a><a href="#замена-без-дёрганья">Замена без дёрганья</a><a href="#как-он-понимает-что-слово-не-в-той-раскладке">Как он понимает, что слово не в той раскладке</a><a href="#учится-у-вас-осторожно">Учится у вас, осторожно</a><a href="#приватность">Приватность</a><a href="#как-проверяется">Как проверяется</a><a href="#частые-вопросы">Частые вопросы</a><a href="#установка">Установка</a></nav>
 <main class="doc">
-<p>Под капотом маленькой утилиты в строке меню работает полноценный локальный стек машинного обучения и системной инженерии. Каждое нажатие проходит через <strong>два каскадных ансамбля градиентного бустинга (GBDT)</strong> с квантованными 8-байтовыми узлами в кэше процессора (двусторонняя модель на 48 признаках с правом вето и парная модель для коротких слов), <strong>zero-copy бинарный лексикон <code>LFX4</code></strong>, закреплённый в физической памяти (<code>mlock</code> / <code>VirtualLock</code>) с хеш-таблицами Робин Гуда без коллизий, кэш-выровненным фильтром Блума <code>SymDelete</code> для $O(L)$ поиска опечаток и <strong>встроенным морфологическим автоматом</strong> на 33 000+ русских и английских основ. Моторные сбои пальцев фильтруются по <strong>физической 2D-геометрии клавиатуры</strong>, многословные фразы разрешаются <strong>алгоритмом Мини-Витерби</strong> на скользящем окне из трёх слов, а пороги адаптируются <strong>байесовским языковым приором</strong> под каждое открытое приложение — с нулём аллокаций (<code>0 GC</code>) на горячем пути, без единого сетевого запроса с вашим текстом и без разрыва кадров даже в капризном рендерере Chromium.</p>
+<p>Под капотом небольшой утилиты работает локальный стек машинного обучения и системной инженерии. Каждое слово проходит через <strong>zero-copy бинарный словарь <code>LFX5</code></strong> (<code>~8,5 МБ</code>, закреплённый в памяти через <code>mlock</code> / <code>VirtualLock</code>: 6-байтовые таблицы частот <code>Dec16</code>, <strong>185 000</strong> двуязычных пар <code>BigramPmi</code>, кэш-выровненный фильтр Блума <code>SymDelete1</code> и <strong>морфологический автомат на 35 000+ основ</strong>), <strong>компактную 2-слойную нейросеть <code>CharNet</code></strong> (<code>Int8</code>, <code>256 КБ</code>, <code>Vector128</code> SIMD), <strong>два ансамбля градиентного бустинга (GBDT)</strong> (56-признаковая двусторонняя модель с правом вето и 23-признаковая парная модель) и <strong>ограниченный декодер Витерби (<code>K=4</code>, 3 состояния: Ru / En / Tech)</strong> с <strong>отложенным сглаживанием <code>Lag-1</code></strong>. Всё работает локально, без единого сетевого запроса с вашим текстом и без рваных кадров при замене.</p>
 <h2 id="коротко-в-цифрах">Коротко в цифрах</h2>
 <div class="table"><table>
 <thead>
@@ -185,42 +185,42 @@ td[align="right"], th[align="right"] { text-align: right; font-variant-numeric: 
 <tbody>
 <tr>
 <td>Портит правильное слово</td>
-<td><strong>0 раз на 2 975 слов</strong> эталонного бенча (и 0 раз на живых фразах из чатов)</td>
+<td><strong>0 раз на 2 973 слова</strong> эталонного бенча (и 0 раз на <code>live</code>, <code>slips</code> и <code>traps</code>)</td>
 </tr>
 <tr>
 <td>Пропускает слово в чужой раскладке</td>
-<td>44 из 2 181 (<strong>2,0%</strong>)</td>
+<td><strong>35 из 2 183 (1,6%)</strong> с моделями (<code>39</code> без моделей)</td>
 </tr>
 <tr>
 <td>Исправляет прямо посреди слова</td>
-<td>~84% всех исправлений, начиная со 2–3-й буквы</td>
+<td><strong>~88%</strong> всех исправлений, начиная со 2–3-й буквы</td>
 </tr>
 <tr>
 <td>Слово с моторной опечаткой в чужой раскладке</td>
-<td>исправляет 591 из 600 (<strong>98,5%</strong>), не трогая опечатки в своей раскладке</td>
+<td>исправляет <strong>594 из 600 (99,0%)</strong>, не трогая опечатки в своей раскладке</td>
 </tr>
 <tr>
 <td>Слово пропадает с экрана при замене</td>
-<td>1,7 мс против 18,5 мс у переключателя, который стирает и набирает заново</td>
+<td><strong>1,7 мс</strong> против 18,5 мс у переключателя, который стирает и набирает заново</td>
 </tr>
 <tr>
 <td>Рваные кадры в Chrome, Telegram, VS Code</td>
-<td>0 из 63 замен</td>
+<td><strong>0 из 63 замен</strong></td>
 </tr>
 <tr>
-<td>Думает над нажатием в ядре</td>
-<td>~0,01 мс медиана (p99 — 0,1–0,2 мс), 0 пауз сборщика мусора</td>
+<td>Задержка в ядре на нажатие</td>
+<td><strong>0,03 мс</strong> в среднем (<code>0,8 мс</code> p99 на 63 253 нажатиях)</td>
 </tr>
 <tr>
 <td>Отправляет ваш текст в интернет</td>
-<td>никогда</td>
+<td><strong>никогда</strong></td>
 </tr>
 </tbody>
 </table></div>
-<p>Цифры получены на эталонном бенче из 5 156 слов (плюс 1 200 слов с опечатками и 1 343 слова-ловушки) в версии 1.3.0 и замерах отрисовки в полях ввода macOS. Как всё устроено и проверяется — ниже.</p>
+<p>Цифры получены на эталонном замороженном бенче из 5 156 слов (плюс 1 200 слов с опечатками, 1 510 слов-ловушек и 283 реальных регрессии) в версии <strong>1.5.0</strong> и замерах отрисовки в полях ввода macOS. Как всё устроено и проверяется — ниже.</p>
 <h2 id="замена-без-дёрганья">Замена без дёрганья</h2>
 <p>Большинство переключателей исправляют слово так: стирают его по букве через Backspace, делают паузу и набирают заново. Между этими шагами экран успевает показать пустое место или полслова. Глаз это замечает: строка дёргается.</p>
-<p>LayoutFox отправляет стирание и новое слово одним пакетом нажатий. Мы записали каждое изменение текста в поле macOS на 26–27 исправлениях подряд:</p>
+<p>LayoutFox отправляет стирание и новое слово одним пакетом нажатий. Ниже — замер каждого изменения текста в поле macOS на 26–27 исправлениях подряд:</p>
 <figure class="smooth" aria-label="Что видно на экране между старым и новым словом"><figcaption>Что видно на экране между старым и новым словом</figcaption><div class="srow"><div class="who"><b>Стереть и набрать</b><small>обычный переключатель</small></div><span class="w old">ghbdtn</span><div class="line"><span class="tick" style="left:0.00%"><i data-n="0">0</i></span><span class="tick" style="left:23.81%"><i data-n="1">1 кадр</i></span><span class="tick" style="left:47.62%"><i data-n="2">2 кадра</i></span><span class="tick" style="left:71.43%"><i data-n="3">3 кадра</i></span><span class="tick" style="left:95.24%"><i data-n="4">4 кадра</i></span><span class="gap" style="width:52.86%"><em data-s='18,5 мс'>слово стёрто: 18,5 мс</em></span><span class="w new" style="left:52.86%">привет</span></div></div><div class="srow"><div class="who fox"><b>LayoutFox</b><small>одним пакетом</small></div><span class="w old">ghbdtn</span><div class="line"><span class="tick" style="left:0.00%"><i data-n="0">0</i></span><span class="tick" style="left:23.81%"><i data-n="1">1 кадр</i></span><span class="tick" style="left:47.62%"><i data-n="2">2 кадра</i></span><span class="tick" style="left:71.43%"><i data-n="3">3 кадра</i></span><span class="tick" style="left:95.24%"><i data-n="4">4 кадра</i></span><span class="gap" style="width:4.86%"></span><span class="w new" style="left:4.86%">привет</span><span class=note style=left:4.86%>1,7 мс, вся замена ≈ 5 мс</span></div></div><div class="saxis"><span>кадры экрана 120 Гц, по 8,3 мс</span></div><p class="sfoot">Медиана самого долгого промежуточного состояния, 26 и 27 исправлений в текстовом поле macOS, замер 26.09.2026</p></figure>
 
 <div class="table"><table>
@@ -249,45 +249,49 @@ td[align="right"], th[align="right"] { text-align: right; font-variant-numeric: 
 </tr>
 </tbody>
 </table></div>
-<p>С программами на Chromium (Chrome, Telegram Desktop, VS Code) сложнее. Chromium рисует кадр сразу после первого события в пачке, как бы быстро ни шли следующие, поэтому даже быстрое стирание по буквам рвёт кадр в 5–20 заменах из 21. На Mac LayoutFox там выделяет старое слово через Accessibility (с жёстким таймаутом 100 мс, чтобы занятая вкладка никогда не заморозила клавиатуру), сверяет, что выделено именно оно, и печатает новое поверх одним событием. Результат: 0 рваных кадров в 63 заменах, на каждую около 0,9 мс. В терминалах стирание и новый текст уходят склеенными UTF-16 пачками, а пока <code>macOS</code> асинхронно переключает системный источник ввода, перехватчик прозрачно переводит скан-коды летящих следом клавиш на лету.</p>
+<p>На macOS стирание и новый текст уходят единым потоком клавиш с проверкой контекста через <code>CaretGuard</code>, без гонки двух параллельных каналов правки: курсор не отскакивает в начало или середину слова при быстрой печати. Пока macOS асинхронно меняет системный источник ввода, перехватчик с монотонным <code>LayoutEpoch</code> прозрачно переводит скан-коды летящих следом клавиш в нужную раскладку (и отменяет устаревшие переключения при быстром вмешательстве пользователя или Parsec).</p>
 <p>На Windows вся замена тоже уходит в систему одним атомарным пакетом <code>SendInput</code>.</p>
 <h2 id="как-он-понимает-что-слово-не-в-той-раскладке">Как он понимает, что слово не в той раскладке</h2>
-<p>Каждая буква хранится как нажатая физическая клавиша, поэтому у слова всегда два прочтения — русское и английское. Решение принимается каскадом от самых быстрых статистических таблиц к ансамблям бустинга.</p>
-<p><strong>Посреди слова (2–8 буквы).</strong> Начиная с третьей буквы (а после однобуквенного предлога вроде <code>d lj</code> → <code>в до</code> — уже со второй) LayoutFox за наносекунды сравнивает веса префиксов обоих прочтений по базе <a href="https://github.com/rspeer/wordfreq">wordfreq</a>, очищенной от кросс-раскладочного шума, и сверяется с байесовским языковым профилем текущего приложения. Переключает только при тысячекратном перевесе и отсутствии близкой по клавишам опечатки в текущей раскладке. Если есть малейшее сомнение — ждёт конца слова.</p>
+<p>Каждая буква хранится как нажатая физическая клавиша, поэтому у слова всегда два прочтения — русское и английское. Решение принимается каскадом от быстрых таблиц к нейросети и ансамблям деревьев.</p>
+<p><strong>Посреди слова (2–8 буквы).</strong> Начиная с третьей буквы (а после однобуквенного предлога вроде <code>d lj</code> → <code>в до</code> — уже со второй) LayoutFox сравнивает веса префиксов обоих прочтений по базе <a href="https://github.com/rspeer/wordfreq">wordfreq</a>, очищенной от кросс-раскладочного шума, и сверяется с языковым профилем текущего приложения. Переключение происходит только при тысячекратном перевесе и отсутствии близкой по клавишам опечатки в текущей раскладке. Если есть малейшее сомнение — движок ждёт конца слова.</p>
 <p><strong>В конце слова</strong> (пробел, Enter, Tab) работает полный конвейер распознавания:</p>
 <ul>
-<li><strong>Встроенный морфологический автомат (<code>LFX4</code>) + системный спеллер</strong>: свыше 33 000 продуктивных русских и английских основ со склонениями и спряжениями проверяются прямо в памяти за ~12 нс, снижая обращения к системной проверке орфографии более чем на треть.</li>
-<li><strong>Два ансамбля градиентного бустинга (GBDT)</strong>: двусторонняя модель на 48 признаках (частоты слов и префиксов, посимвольные триграммы и квадрограммы обоих языков, морфология, доля языка в строке) дожимает сложные случаи, где жёсткие правила пасуют, и накладывает вето на сомнительные переключения редких слов; отдельная парная модель дорешивает короткие предлоги и союзы по следующему слову.</li>
-<li><strong>Физическая 2D-геометрия клавиатуры и фильтр Блума <code>SymDelete</code></strong>: евклидова карта смежности клавиш со сдвигом рядов отличает реальные моторные сбои пальцев (соседняя клавиша, перестановка двух букв, пропуск или двойной отскок: <code>скууи</code> → <code>скуки</code>, <code>узщр</code> → <code>epoh</code>) от случайных словарных совпадений через полклавиатуры, а вашу опечатку в своей раскладке оставляет нетронутой.</li>
-<li><strong>Мини-Витерби на окне из трёх слов</strong>: скрытая марковская модель оценивает связность соседних слов целиком, разворачивая цепочки из двусмысленных коротких слов (<code>привет руку цу пщ</code> → <code>привет here we go</code>, <code>d ljvt</code> → <code>в доме</code>, <code>f ult</code> → <code>а где</code>).</li>
-<li><strong>Дефисные композиты, слэш-команды и код</strong>: в составных словах переключается ровно та половина, которая набрана не в той раскладке (<code>kerberos-аутентификация</code>, <code>linux-сервер</code>, <code>ajax-ом</code>, <code>BGE-M3</code>), слэш-команды и упоминания исправляются на лету (<code>.сдуфк</code> → <code>/clear</code>, <code>"alex</code> → <code>@alex</code>), а <code>README.md</code>, <code>./build.sh</code>, <code>snake_case</code>, <code>camelCase</code>, <code>1Password</code> и <code>x86</code> остаются неприкосновенными.</li>
-<li><strong>Последнее слово строки</strong> исправляется до прохождения Enter или Tab, так что сообщение в чат уходит уже чистым.</li>
+<li><strong>Бинарный словарь <code>LFX5</code> + морфологический автомат + системный спеллер</strong>: <strong>35 000+</strong> русских и английских основ (<code>25 307</code> RU и <code>9 929</code> EN) и <strong>185 000</strong> двуязычных пар <code>BigramPmi</code> проверяются прямо в памяти без копирования, разгружая обращения к <code>NSSpellChecker</code> / <code>ISpellChecker</code>.</li>
+<li><strong>Нейросеть <code>CharNet</code> (<code>Int8</code>, <code>256 КБ</code>, <code>Vector128</code> SIMD)</strong>: 2-слойная подсловная модель (2–5-граммы + фонотактическая MLP-голова) за доли микросекунды оценивает правдоподобие незнакомых заимствований, терминов и имён без обращений к системе.</li>
+<li><strong>Два ансамбля градиентного бустинга (GBDT)</strong>: двусторонняя модель на <strong>56 признаках</strong> (частоты слов и префиксов, триграммы и квадрограммы, морфология, оценки <code>CharNet</code>, контекст строки) дожимает серую зону правил и накладывает вето на ложные переключения редких слов; отдельная парная модель на <strong>23 признаках</strong> дорешивает короткие слова вместе со следующим словом.</li>
+<li><strong>Симметричный 2D-канал опечаток и фильтр Блума <code>SymDelete1</code></strong>: евклидова карта смежности клавиш со сдвигом рядов защищает одноклавишную опечатку в своей раскладке и исправляет слово в чужой раскладке даже с соседней клавишей, перестановкой, лишней или пропущенной буквой (<strong>594 из 600</strong>, <strong>0</strong> ложных срабатываний).</li>
+<li><strong>Декодер Витерби (<code>K=4</code>, 3 состояния: Ru / En / Tech) + сглаживание <code>Lag-1</code></strong>: оценивает связность до четырёх слов подряд и допереводит оставленные 1–4-буквенные предлоги, союзы, частицы и местоимения (<code>в</code>, <code>с</code>, <code>к</code>, <code>и</code>, <code>у</code>, <code>о</code>, <code>а</code>, <code>не</code>, <code>на</code>, <code>по</code>, <code>за</code>, <code>из</code>, <code>от</code>, <code>до</code>, <code>но</code>, <code>же</code>, <code>ли</code>, <code>мы</code>, <code>вы</code>) по следующему переключившемуся слову — как на пробеле, так и при исправлении посреди слова.</li>
+<li><strong>Автомат режима строки (<code>LineRegime</code>)</strong>: в терминалах отделяет команды оболочки, флаги и пути от живого текста и содержимого кавычек, чтобы не портить команды и не пропускать русские фразы после них.</li>
+<li><strong>Безопасное чтение контекста (<code>CaretGuard</code> + пассивный зонд <code>1,5 мс</code>)</strong>: перед правкой проверяется граница курсора, а после кликов мышью или смены окна выполняется ограниченное чтение слева от курсора (с паузой 60 с после двух отказов у конкретного приложения). Всплывающие подсказки автодополнения и переходы по строкам больше не склеивают соседние слова.</li>
+<li><strong>Дефисные композиты, команды и защита кода</strong>: в составных словах переключается нужная половина (<code>kerberos-аутентификация</code>, <code>linux-сервер</code>, <code>ajax-ом</code>, <code>BGE-M3</code>), слэш-команды и упоминания исправляются на лету (<code>.сдуфк</code> → <code>/clear</code>, <code>"alex</code> → <code>@alex</code>), а <code>README.md</code>, <code>./build.sh</code>, <code>snake_case</code>, <code>camelCase</code>, <code>1Password</code> и <code>x86</code> остаются как есть.</li>
+<li><strong>Последнее слово строки</strong> исправляется до прохождения Enter или Tab, так что сообщение уходит в чат уже в нужной раскладке.</li>
 </ul>
-<p>Главное правило: испорченное правильное слово в 5 раз хуже пропущенного. Пропуск вы поправите двойным Shift, а испорченное правильное раздражает. По этой формуле считается штраф в бенче и отбираются пороги моделей.</p>
+<p>Главное правило: испорченное правильное слово в 5 раз хуже пропущенного. Пропуск правится двойным Shift, а испорченное правильное сбивает с мысли. По этой формуле считается штраф в бенче и отбираются пороги моделей.</p>
 <h2 id="учится-у-вас-осторожно">Учится у вас, осторожно</h2>
 <ul>
-<li><strong>Backspace сразу после исправления</strong> возвращает слово как было. Если вы отменили одно и то же исправление дважды, LayoutFox его запоминает и больше так не делает.</li>
-<li><strong>Двойной Shift</strong> отменяет свежее исправление, переводит текущее или последнее слово, а без слова просто меняет раскладку. Работает и по выделенному тексту на обеих системах: <code>Ghbdtn? rfr ltkf&amp;</code> → <code>Привет, как дела?</code>.</li>
-<li><strong>Свои слова.</strong> Словари не знают «чекни», «кст» или «Qwen». Если вы дважды набрали такое слово правильно и продолжили писать, оно становится известным, и <code>xtryb</code> дальше исправится на <code>чекни</code>. Списки слов можно переносить между Mac и Windows.</li>
+<li><strong>Backspace и двойной Shift.</strong> Backspace сразу после исправления посреди слова возвращает слово как было. Если исправление сработало на пробеле, первый Backspace стирает только сам пробел — слово не откатывается, а при необходимости его возвращает двойной Shift. Повторная отмена одного и того же исправления добавляет его в исключения.</li>
+<li><strong>Защита длинных словарных слов на двойном Shift.</strong> Если слово длиной от 5 букв есть в словаре, первое нажатие двойного Shift просто меняет раскладку; повторный двойной Shift в течение 2,5 с принудительно переводит это слово. Двойной Shift работает и по выделенному тексту на обеих ОС: <code>Ghbdtn? rfr ltkf&amp;</code> → <code>Привет, как дела?</code>.</li>
+<li><strong>Обучение с одного примера.</strong> Если LayoutFox всё же пропустил редкое слово, достаточно стереть его Backspace, вручную переключить раскладку (<code>Fn</code>/Globe, <code>Cmd+Space</code>, <code>Alt+Shift</code>, <code>Win+Space</code>) и набрать заново — это предпочтение запомнится сразу.</li>
+<li><strong>Разделённая память и свои слова.</strong> Явные привычки (<code>context.tsv</code>, 64 КБ) отделены от временного кэша текущей сессии (16 КБ в ОЗУ, период полураспада около 15 минут печати), поэтому случайные слова их не вытесняют. Новые слова (<code>Qwen</code>, «чекни») запоминаются после двукратного подтверждения; списки слов можно экспортировать и объединять между Mac и Windows. Приложение также поддерживает опциональный локальный бинарный словарь <code>personal.lfx</code>.</li>
 <li><strong>Исключения.</strong> Программу, где исправлять не надо, можно добавить прямо из меню — там отключается весь перехват, включая двойной Shift.</li>
 </ul>
 <h2 id="приватность">Приватность</h2>
 <ul>
 <li>Набранный текст никогда не покидает компьютер. Единственное обращение в сеть — раз в шесть часов проверить на GitHub выход новой версии (с криптографической проверкой подписи <code>SHA256SUMS.sig</code> на Windows и сертификата подписи кода на macOS).</li>
-<li>Свои слова хранятся на диске только в виде солёных 64-битных хешей <code>SHA-256</code>, а не открытым текстом; адаптивный профиль языка по программам живёт только в оперативной памяти в виде двух счётчиков чисел.</li>
+<li>Свои слова (<code>mine.txt</code>), опциональный личный словарь (<code>personal.lfx</code>) и кэш системного спеллера (<code>spell-cache.bin</code>) хранят только солёные хеши <code>SHA-256</code> — никакого открытого текста на диске. Языковые профили программ (<code>app-priors.tsv</code>) сведены к пяти общим категориям (терминал, IDE, браузер, мессенджер, прочее).</li>
 <li>В полях ввода паролей на macOS и Windows LayoutFox автоматически замолкает: ничего не исправляет, не учит и не пишет в лог.</li>
-<li>Журнал отладки выключен по умолчанию, а при включении шифруется построчно алгоритмом <code>AES-256-GCM</code> (ключ хранится в Keychain на Mac и под защитой DPAPI на Windows).</li>
+<li>Журнал отладки выключен по умолчанию и сам выключается через сутки. При включении каждая строка шифруется алгоритмом <code>AES-256-GCM</code> локальным ключом <code>log.key</code> (на macOS файл создаётся с правами <code>0600</code> и исключается из Time Machine; на Windows ключ защищён DPAPI).</li>
 </ul>
 <h2 id="как-проверяется">Как проверяется</h2>
 <ul>
-<li><strong>Замороженный бенч</strong> из 5 156 слов (контрольная сумма корпуса проверяется при каждом запуске): живые фразы из чатов (сленг, ИТ-лексика, команды, смешанный RU/EN) и стратифицированные выборки wordfreq от частых до редких слов, набранные в обеих раскладках. Рядом прогоняются 1 200 слов с моторными опечатками (<code>slips</code>), 1 343 слова-ловушки (<code>traps</code>: бренды, аббревиатуры, пути, код) и 177 реальных фраз из живых инцидентов (<code>live</code>, где допустимо ровно 0 ошибок).</li>
-<li><strong>Сценарные и фаззинг-тесты (<code>shifttest</code> + <code>fuzz</code>)</strong>: сотни пошаговых последовательностей клавиш с таймингами, выделением текста, полями паролей и 500 случайных стресс-прогонов автомата без единого исключения.</li>
-<li><strong>Тест клавиш</strong> гоняет настоящий системный перехват клавиатуры и настоящие нажатия в окне, Chrome и TextEdit.</li>
+<li><strong>Замороженный бенч</strong> из 5 156 слов (контрольная сумма корпуса сверяется при каждом запуске): живые фразы из чатов и стратифицированные выборки <code>wordfreq</code> от частых до редких слов в обеих раскладках. Рядом прогоняются 1 200 слов с моторными опечатками (<code>slips</code>), 1 510 слов-ловушек (<code>traps</code>: бренды, аббревиатуры, пути, код, shell-строки) и 283 реальных регрессии (<code>live</code>, строго 0 ошибок).</li>
+<li><strong>Сценарные и фаззинг-тесты (<code>shifttest</code> + <code>fuzz</code>)</strong>: сотни пошаговых последовательностей клавиш с таймингами, выделением текста, полями паролей и 1 000 случайных фаззинг-прогонов (<code>400 000</code> операций + <code>200 000</code> операций в середине текста) с <code>0</code> неверных стираний и <code>0</code> ошибок.</li>
+<li><strong>Тест клавиш</strong> гоняет настоящий системный перехват клавиатуры и реальные нажатия в окне, Chrome и TextEdit.</li>
 </ul>
 <div class="table"><table>
 <thead>
 <tr>
-<th>Набор проверок (версия 1.3.0, модели включены)</th>
+<th>Набор проверок (версия 1.5.0, модели включены)</th>
 <th style="text-align: right;">Слов</th>
 <th style="text-align: right;">Испорчено</th>
 <th style="text-align: right;">Пропущено</th>
@@ -298,23 +302,23 @@ td[align="right"], th[align="right"] { text-align: right; font-variant-numeric: 
 <td>Основной замороженный корпус (чат + частые, средние и редкие слова)</td>
 <td style="text-align: right;">5 156</td>
 <td style="text-align: right;"><strong>0</strong></td>
-<td style="text-align: right;">44</td>
+<td style="text-align: right;">35</td>
 </tr>
 <tr>
 <td>Моторные опечатки (<code>slips</code>: в своей и чужой раскладке)</td>
 <td style="text-align: right;">1 200</td>
 <td style="text-align: right;"><strong>0</strong></td>
-<td style="text-align: right;">9</td>
+<td style="text-align: right;">6</td>
 </tr>
 <tr>
-<td>Слова-ловушки (<code>traps</code>: код, пути, бренды, аббревиатуры)</td>
-<td style="text-align: right;">1 343</td>
+<td>Слова-ловушки (<code>traps</code>: код, пути, shell, бренды, аббревиатуры)</td>
+<td style="text-align: right;">1 510</td>
 <td style="text-align: right;"><strong>0</strong></td>
-<td style="text-align: right;">11</td>
+<td style="text-align: right;">5</td>
 </tr>
 <tr>
-<td>Живые инциденты (<code>live</code>: 177 реальных фраз)</td>
-<td style="text-align: right;">177</td>
+<td>Живые регрессии (<code>live</code>: 283 реальных случая)</td>
+<td style="text-align: right;">283</td>
 <td style="text-align: right;"><strong>0</strong></td>
 <td style="text-align: right;"><strong>0</strong></td>
 </tr>
@@ -322,8 +326,8 @@ td[align="right"], th[align="right"] { text-align: right; font-variant-numeric: 
 </table></div>
 <h2 id="частые-вопросы">Частые вопросы</h2>
 <p><strong>Есть ли Punto Switcher для Mac?</strong> LayoutFox делает то же самое на macOS 14 и новее (Apple Silicon и Intel): сам исправляет слово, набранное не в той раскладке, а двойной Shift переводит слово или выделенный текст. Версии для Mac и Windows используют одно нативное ядро и одинаково решают, что исправлять.</p>
-<p><strong>Работает ли через Parsec и удалённый рабочий стол?</strong> Да, с Parsec и с RDP (с Mac через Windows App). LayoutFox на Windows видит нажатия, которые Parsec присылает с другого компьютера, а многие переключатели их пропускают: из-за этого LayoutFox и появился. Если на Mac тоже стоит LayoutFox, в окнах Parsec и Windows App он молчит сам, и слово не исправляется дважды. Режим «Работает только для Parsec» на Windows нажатия из RDP пропускает: RDP присылает их как обычная клавиатура. Другие клиенты удалённого доступа мы не проверяли; для них добавьте клиент в исключения на своём Mac.</p>
-<p><strong>Чем отличается от Caramba и других переключателей?</strong> Внутри не просто список слов, а связка морфологического автомата, 2D-модели опечаток, Мини-Витерби и двух ансамблей градиентного бустинга: правильные слова на эталонном бенче из 5 156 слов не портятся ни разу (<code>0</code> ложных срабатываний), замена не рвёт кадры в браузерах и мессенджерах, а ваш текст никуда не отправляется.</p>
+<p><strong>Работает ли через Parsec и удалённый рабочий стол?</strong> Да, с Parsec и с RDP (с Mac через Windows App). LayoutFox на Windows видит нажатия, которые Parsec присылает с другого компьютера, а многие переключатели их пропускают: из-за этого LayoutFox и появился. Если на Mac тоже стоит LayoutFox, в окнах Parsec и Windows App он молчит сам, и слово не исправляется дважды. Режим «Работает только для Parsec» на Windows нажатия из RDP пропускает: RDP присылает их как обычная клавиатура. Другие клиенты удалённого доступа не проверялись; для них добавьте клиент в исключения на своём Mac.</p>
+<p><strong>Чем отличается от Caramba и других переключателей?</strong> Внутри работает не простой список слов, а связка бинарного словаря <code>LFX5</code>, морфологического автомата, нейросети <code>CharNet</code>, 2D-модели опечаток, декодера Витерби (<code>K=4</code>) со сглаживанием <code>Lag-1</code> и двух ансамблей градиентного бустинга: на эталонном бенче из 5 156 слов правильные слова не портятся ни разу (<code>0</code> ложных срабатываний), замена не рвёт кадры, а набираемый текст не уходит в сеть.</p>
 <h2 id="установка">Установка</h2>
 <p><strong>macOS 14 и новее (Apple Silicon и Intel).</strong> Скачайте <a href="https://github.com/danzerzine/LayoutFox-releases/releases/latest/download/LayoutFox-mac.zip"><code>LayoutFox-mac.zip</code></a> для Apple Silicon или <a href="https://github.com/danzerzine/LayoutFox-releases/releases/latest/download/LayoutFox-mac-intel.zip"><code>LayoutFox-mac-intel.zip</code></a> для Intel, распакуйте и перенесите LayoutFox.app в «Программы». С Homebrew то же самое делает одна команда: <code>brew install --cask danzerzine/tap/layoutfox</code> (архитектура выбирается автоматически). Приложение подписано собственным сертификатом, а не Apple, поэтому при первом запуске macOS его не откроет: зайдите в «Системные настройки → Конфиденциальность и безопасность» и нажмите «Всё равно открыть». Потом дайте доступ в «Универсальном доступе», окно само подскажет, где это.</p>
 <p><strong>Windows.</strong> Нужен <a href="https://dotnet.microsoft.com/download/dotnet/8.0">.NET 8 Desktop Runtime</a> (x64). Скачайте <a href="https://github.com/danzerzine/LayoutFox-releases/releases/latest/download/LayoutFox.exe"><code>LayoutFox.exe</code></a> и положите в любую папку, где у вас есть право записи (не в Program Files), иначе обновление не сможет его заменить. Программа не подписана, поэтому при первом запуске Windows может показать синее окно «Windows защитила ваш компьютер»: нажмите «Подробнее», потом «Выполнить в любом случае». Работает и с клавиатурой, которая приходит через Parsec с другого компьютера: многие переключатели такие нажатия не видят.</p>
@@ -345,12 +349,12 @@ td[align="right"], th[align="right"] { text-align: right; font-variant-numeric: 
 <tr>
 <td>Память</td>
 <td>~32 МБ</td>
-<td>~45 МБ</td>
+<td>~14 МБ footprint (~48 МБ RSS)</td>
 </tr>
 </tbody>
 </table></div><p class="fine">Частоты слов: <a href="https://github.com/rspeer/wordfreq">wordfreq</a>, лицензия CC BY-SA 4.0. Код программы закрыт, здесь лежат только готовые сборки.</p>
 </main>
 </div>
-<footer class="foot"><a href="https://github.com/danzerzine/LayoutFox-releases">Сборки на GitHub</a> · Версия 1.4.2</footer>
+<footer class="foot"><a href="https://github.com/danzerzine/LayoutFox-releases">Сборки на GitHub</a> · Версия 1.5.0</footer>
 </body>
 </html>

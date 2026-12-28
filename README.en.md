@@ -36,7 +36,7 @@ Behind a small menu-bar utility sits a full local machine-learning and systems-e
 | Time spent in the core per keystroke | **0.03 ms** avg (0.8 ms p99 across 63,253 keystrokes) |
 | Sends what you type to the internet | **never** |
 
-The numbers come from the frozen 5,156-word benchmark (plus 1,200 motor-slip words, 1,510 trap tokens, and 283 live regressions) in version **1.5.1** and frame-by-frame macOS text-field captures. How they were measured is below.
+The numbers come from the frozen 5,156-word benchmark (plus 1,200 motor-slip words, 1,510 trap tokens, and 283 live regressions) in version **1.5.2** and frame-by-frame macOS text-field captures. How they were measured is below.
 
 ## Fixes that don't flicker
 
@@ -99,7 +99,7 @@ The ground rule: breaking a correct word is 5 times worse than missing a wrong o
 - **Stateful & fuzz tests (`shifttest` + `fuzz`)**: hundreds of timed keystroke sequences covering double Shift, selection conversion, and password fields, plus 1,000 randomized fuzz runs (400,000 operations + 200,000 mid-text operations) with 0 wrong erases and 0 errors.
 - **The key test** runs the real system keyboard hook with real key presses into its own window, Chrome, and TextEdit.
 
-| Benchmark suite (version 1.5.1, models on) | Words | Broken | Missed |
+| Benchmark suite (version 1.5.2, models on) | Words | Broken | Missed |
 |---|---:|---:|---:|
 | Core frozen corpus (chat + common, mid, and rare words) | 5,156 | **0** | 35 |
 | Motor slips (`slips`: right and wrong layout) | 1,200 | **0** | 6 |

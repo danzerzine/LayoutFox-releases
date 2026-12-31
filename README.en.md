@@ -28,7 +28,7 @@ Behind a small menu-bar utility sits a full local machine-learning and systems-e
 | What | Result |
 |---|---|
 | Breaks a correctly typed word | **0 times in 2,973 words** on the frozen bench (and 0 on `live`, `slips`, and `traps`) |
-| Misses a word typed in the wrong layout | **35 of 2,183 (1.6%)** with models on (`39` with models off) |
+| Misses a word typed in the wrong layout | **35 of 2,183 (1.6%)** with models on (`40` with models off) |
 | Fixes the word while you are still typing it | **~88%** of fixes, starting from the 2nd–3rd letter |
 | Wrong-layout words with a motor slip | fixes **594 of 600 (99.0%)**, leaving right-layout typos untouched |
 | The word disappears during a fix | **1.7 ms**, against 18.5 ms for a switcher that erases and retypes |
@@ -36,7 +36,7 @@ Behind a small menu-bar utility sits a full local machine-learning and systems-e
 | Time spent in the core per keystroke | **0.03 ms** avg (0.8 ms p99 across 63,253 keystrokes) |
 | Sends what you type to the internet | **never** |
 
-The numbers come from the frozen 5,156-word benchmark (plus 1,200 motor-slip words, 1,510 trap tokens, and 283 live regressions) in version **1.5.2** and frame-by-frame macOS text-field captures. How they were measured is below.
+The numbers come from the frozen 5,156-word benchmark (plus 1,200 motor-slip words, 1,510 trap tokens, and 283 live regressions) in version **1.6.0** and frame-by-frame macOS text-field captures. How they were measured is below.
 
 ## Fixes that don't flicker
 
@@ -80,7 +80,7 @@ The ground rule: breaking a correct word is 5 times worse than missing a wrong o
 
 ## It learns from you, carefully
 
-- **Backspace and double Shift.** Backspace right after a mid-word fix puts the word back. Right after a Space-triggered fix, the first Backspace erases only the trailing space instead of reverting the word (double Shift still reverts it). Undoing the same fix twice adds it to exclusions.
+- **Backspace and double Shift.** Backspace right after any automatic fix — whether mid-word or on Space — erases only the single last character in the switched layout instead of reverting the whole word. Double Shift still reverts the word cleanly, and undoing the same fix twice adds it to exclusions.
 - **Valid-word guard on double Shift.** On valid dictionary words of 5 or more letters, the first double Shift only switches the keyboard layout; a second double Shift within 2.5 s force-converts the word. Double Shift also converts selected text on both macOS and Windows: `Ghbdtn? rfr ltkf&` → `Привет, как дела?`.
 - **1-shot manual-erase learning.** If LayoutFox misses an unusual word, erasing it with Backspace, switching the OS layout (`Fn`/Globe, `Cmd+Space`, `Alt+Shift`, `Win+Space`), and retyping it teaches that preference immediately from one example.
 - **Split memory and personal words.** Explicit habits (`context.tsv`, 64 KB) live separately from the ephemeral in-RAM session burst cache (16 KB, half-life ~15 min of typing), so one-off words never crowd out deliberate corrections. New words (`Qwen`, slang) are learned after two confirmations; word lists can be exported and merged across Mac and Windows. An optional local salted binary personal lexicon (`personal.lfx`) is also supported.
@@ -99,11 +99,11 @@ The ground rule: breaking a correct word is 5 times worse than missing a wrong o
 - **Stateful & fuzz tests (`shifttest` + `fuzz`)**: hundreds of timed keystroke sequences covering double Shift, selection conversion, and password fields, plus 1,000 randomized fuzz runs (400,000 operations + 200,000 mid-text operations) with 0 wrong erases and 0 errors.
 - **The key test** runs the real system keyboard hook with real key presses into its own window, Chrome, and TextEdit.
 
-| Benchmark suite (version 1.5.2, models on) | Words | Broken | Missed |
+| Benchmark suite (version 1.6.0, models on) | Words | Broken | Missed |
 |---|---:|---:|---:|
 | Core frozen corpus (chat + common, mid, and rare words) | 5,156 | **0** | 35 |
 | Motor slips (`slips`: right and wrong layout) | 1,200 | **0** | 6 |
-| Traps (`traps`: code, paths, shell, brands, abbreviations) | 1,510 | **0** | 5 |
+| Traps (`traps`: code, paths, shell, brands, abbreviations) | 1,510 | **0** | 4 |
 | Live regressions (`live`: 283 real-world cases) | 283 | **0** | **0** |
 
 ## FAQ

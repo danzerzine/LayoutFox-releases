@@ -143,7 +143,7 @@ td[align="right"], th[align="right"] { text-align: right; font-variant-numeric: 
   .saxis { margin-left: 78px; }
 }
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "LayoutFox", "url": "https://danzerzine.github.io/LayoutFox-releases/en/", "description": "Automatic Russian/English keyboard layout switcher for macOS and Windows: type ghbdtn and the screen shows привет, usually before you finish the word. An alternative to Punto Switcher and Caramba. Free.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "macOS 14+ (Apple Silicon, Intel), Windows 10, Windows 11", "softwareVersion": "1.5.2", "inLanguage": "en", "image": "https://danzerzine.github.io/LayoutFox-releases/assets/icon.png", "downloadUrl": ["https://github.com/danzerzine/LayoutFox-releases/releases/latest/download/LayoutFox-mac.zip", "https://github.com/danzerzine/LayoutFox-releases/releases/latest/download/LayoutFox-mac-intel.zip", "https://github.com/danzerzine/LayoutFox-releases/releases/latest/download/LayoutFox.exe"], "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is there a Punto Switcher for Mac?", "acceptedAnswer": {"@type": "Answer", "text": "LayoutFox does the same job on macOS 14 and later (Apple Silicon and Intel): it fixes a word typed in the wrong layout by itself, and double Shift converts a word or the selected text. The Mac and Windows versions share one native core and decide the same way."}}, {"@type": "Question", "name": "Does it work through Parsec and remote desktop?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, with Parsec and with RDP (from a Mac through Windows App). LayoutFox on Windows sees the keys Parsec sends from another computer, which many switchers miss: that's why LayoutFox exists. If LayoutFox also runs on your Mac, it stays quiet in the Parsec and Windows App windows, so a word is never fixed twice. The Windows \"Parsec only\" mode skips RDP keys, since RDP sends them as an ordinary keyboard. Other remote clients have not been tested; for those, add the client to the exclusions on your Mac."}}, {"@type": "Question", "name": "How is it different from Caramba and other switchers?", "acceptedAnswer": {"@type": "Answer", "text": "Under the hood it combines the zero-copy LFX5 binary dictionary, a morphological automaton, the compact CharNet neural scorer, 2D keyboard slip geometry, bounded K=4 Viterbi decoding with Lag-1 retro-smoothing, and two gradient-boosted tree ensembles: it breaks 0 correct words across the 5,156-word benchmark, replaces text without tearing frames, and never sends your keystrokes anywhere."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "LayoutFox", "url": "https://danzerzine.github.io/LayoutFox-releases/en/", "description": "Automatic Russian/English keyboard layout switcher for macOS and Windows: type ghbdtn and the screen shows привет, usually before you finish the word. An alternative to Punto Switcher and Caramba. Free.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "macOS 14+ (Apple Silicon, Intel), Windows 10, Windows 11", "softwareVersion": "1.6.0", "inLanguage": "en", "image": "https://danzerzine.github.io/LayoutFox-releases/assets/icon.png", "downloadUrl": ["https://github.com/danzerzine/LayoutFox-releases/releases/latest/download/LayoutFox-mac.zip", "https://github.com/danzerzine/LayoutFox-releases/releases/latest/download/LayoutFox-mac-intel.zip", "https://github.com/danzerzine/LayoutFox-releases/releases/latest/download/LayoutFox.exe"], "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is there a Punto Switcher for Mac?", "acceptedAnswer": {"@type": "Answer", "text": "LayoutFox does the same job on macOS 14 and later (Apple Silicon and Intel): it fixes a word typed in the wrong layout by itself, and double Shift converts a word or the selected text. The Mac and Windows versions share one native core and decide the same way."}}, {"@type": "Question", "name": "Does it work through Parsec and remote desktop?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, with Parsec and with RDP (from a Mac through Windows App). LayoutFox on Windows sees the keys Parsec sends from another computer, which many switchers miss: that's why LayoutFox exists. If LayoutFox also runs on your Mac, it stays quiet in the Parsec and Windows App windows, so a word is never fixed twice. The Windows \"Parsec only\" mode skips RDP keys, since RDP sends them as an ordinary keyboard. Other remote clients have not been tested; for those, add the client to the exclusions on your Mac."}}, {"@type": "Question", "name": "How is it different from Caramba and other switchers?", "acceptedAnswer": {"@type": "Answer", "text": "Under the hood it combines the zero-copy LFX5 binary dictionary, a morphological automaton, the compact CharNet neural scorer, 2D keyboard slip geometry, bounded K=4 Viterbi decoding with Lag-1 retro-smoothing, and two gradient-boosted tree ensembles: it breaks 0 correct words across the 5,156-word benchmark, replaces text without tearing frames, and never sends your keystrokes anywhere."}}]}</script>
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "cd215d1524f24e51a923d1c68568af30"}'></script>
 </head>
 <body>
@@ -160,7 +160,7 @@ td[align="right"], th[align="right"] { text-align: right; font-variant-numeric: 
     <a class="btn primary" data-os="mac" href="https://github.com/danzerzine/LayoutFox-releases/releases/latest/download/LayoutFox-mac.zip">Download for macOS<small>macOS 14 or later, Apple Silicon</small></a>
     <a class="btn" data-os="win" href="https://github.com/danzerzine/LayoutFox-releases/releases/latest/download/LayoutFox.exe">Download for Windows<small>Windows 10 and 11, .NET 8</small></a>
   </div>
-  <p class="meta">Free · Version 1.5.2 · <a href="https://github.com/danzerzine/LayoutFox-releases/releases/latest/download/LayoutFox-mac-intel.zip">Intel Mac</a> · <a href="../changelog/" hreflang="ru">What's new (in Russian)</a></p>
+  <p class="meta">Free · Version 1.6.0 · <a href="https://github.com/danzerzine/LayoutFox-releases/releases/latest/download/LayoutFox-mac-intel.zip">Intel Mac</a> · <a href="../changelog/" hreflang="ru">What's new (in Russian)</a></p>
   <video class="launch" src="../assets/launch.mp4" poster="../assets/launch-poster.jpg" controls playsinline preload="metadata"
          width="1920" height="1080" aria-label="Video: LayoutFox turns ghbdtn into привет mid-word"></video>
 </section>
@@ -189,7 +189,7 @@ td[align="right"], th[align="right"] { text-align: right; font-variant-numeric: 
 </tr>
 <tr>
 <td>Misses a word typed in the wrong layout</td>
-<td><strong>35 of 2,183 (1.6%)</strong> with models on (<code>39</code> with models off)</td>
+<td><strong>35 of 2,183 (1.6%)</strong> with models on (<code>40</code> with models off)</td>
 </tr>
 <tr>
 <td>Fixes the word while you are still typing it</td>
@@ -217,7 +217,7 @@ td[align="right"], th[align="right"] { text-align: right; font-variant-numeric: 
 </tr>
 </tbody>
 </table></div>
-<p>The numbers come from the frozen 5,156-word benchmark (plus 1,200 motor-slip words, 1,510 trap tokens, and 283 live regressions) in version <strong>1.5.2</strong> and frame-by-frame macOS text-field captures. How they were measured is below.</p>
+<p>The numbers come from the frozen 5,156-word benchmark (plus 1,200 motor-slip words, 1,510 trap tokens, and 283 live regressions) in version <strong>1.6.0</strong> and frame-by-frame macOS text-field captures. How they were measured is below.</p>
 <h2 id="fixes-that-dont-flicker">Fixes that don't flicker</h2>
 <p>Most switchers fix a word in three steps: erase it with Backspace one letter at a time, pause, type it again. The screen catches the moments in between and shows an empty spot or half a word, and the line visibly jumps.</p>
 <p>LayoutFox sends the erase and the new word as one batch of key events. Every change of the text in a macOS text field was logged across 26–27 fixes in a row:</p>
@@ -269,7 +269,7 @@ td[align="right"], th[align="right"] { text-align: right; font-variant-numeric: 
 <p>The ground rule: breaking a correct word is 5 times worse than missing a wrong one. A miss takes one double Shift to fix; a broken word breaks focus. Both the benchmark penalty and GBDT thresholds optimize this exact objective.</p>
 <h2 id="it-learns-from-you-carefully">It learns from you, carefully</h2>
 <ul>
-<li><strong>Backspace and double Shift.</strong> Backspace right after a mid-word fix puts the word back. Right after a Space-triggered fix, the first Backspace erases only the trailing space instead of reverting the word (double Shift still reverts it). Undoing the same fix twice adds it to exclusions.</li>
+<li><strong>Backspace and double Shift.</strong> Backspace right after any automatic fix — whether mid-word or on Space — erases only the single last character in the switched layout instead of reverting the whole word. Double Shift still reverts the word cleanly, and undoing the same fix twice adds it to exclusions.</li>
 <li><strong>Valid-word guard on double Shift.</strong> On valid dictionary words of 5 or more letters, the first double Shift only switches the keyboard layout; a second double Shift within 2.5 s force-converts the word. Double Shift also converts selected text on both macOS and Windows: <code>Ghbdtn? rfr ltkf&amp;</code> → <code>Привет, как дела?</code>.</li>
 <li><strong>1-shot manual-erase learning.</strong> If LayoutFox misses an unusual word, erasing it with Backspace, switching the OS layout (<code>Fn</code>/Globe, <code>Cmd+Space</code>, <code>Alt+Shift</code>, <code>Win+Space</code>), and retyping it teaches that preference immediately from one example.</li>
 <li><strong>Split memory and personal words.</strong> Explicit habits (<code>context.tsv</code>, 64 KB) live separately from the ephemeral in-RAM session burst cache (16 KB, half-life ~15 min of typing), so one-off words never crowd out deliberate corrections. New words (<code>Qwen</code>, slang) are learned after two confirmations; word lists can be exported and merged across Mac and Windows. An optional local salted binary personal lexicon (<code>personal.lfx</code>) is also supported.</li>
@@ -291,7 +291,7 @@ td[align="right"], th[align="right"] { text-align: right; font-variant-numeric: 
 <div class="table"><table>
 <thead>
 <tr>
-<th>Benchmark suite (version 1.5.2, models on)</th>
+<th>Benchmark suite (version 1.6.0, models on)</th>
 <th style="text-align: right;">Words</th>
 <th style="text-align: right;">Broken</th>
 <th style="text-align: right;">Missed</th>
@@ -314,7 +314,7 @@ td[align="right"], th[align="right"] { text-align: right; font-variant-numeric: 
 <td>Traps (<code>traps</code>: code, paths, shell, brands, abbreviations)</td>
 <td style="text-align: right;">1,510</td>
 <td style="text-align: right;"><strong>0</strong></td>
-<td style="text-align: right;">5</td>
+<td style="text-align: right;">4</td>
 </tr>
 <tr>
 <td>Live regressions (<code>live</code>: 283 real-world cases)</td>
@@ -356,6 +356,6 @@ td[align="right"], th[align="right"] { text-align: right; font-variant-numeric: 
 <p>The interface is in Russian.</p><p class="fine">Word frequencies: <a href="https://github.com/rspeer/wordfreq">wordfreq</a>, CC BY-SA 4.0. The source code is private; this repository holds the ready builds only.</p>
 </main>
 </div>
-<footer class="foot"><a href="https://github.com/danzerzine/LayoutFox-releases">Builds on GitHub</a> · Version 1.5.2</footer>
+<footer class="foot"><a href="https://github.com/danzerzine/LayoutFox-releases">Builds on GitHub</a> · Version 1.6.0</footer>
 </body>
 </html>
